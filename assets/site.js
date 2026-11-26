@@ -100,3 +100,16 @@ function initAnatomy(){
 function init(){initCheck();initAnatomy();}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
+
+/* RFS Corporate Identity Standard 001 */
+(function(){
+ function initRFS(){
+  const email='rootfrontier.office@gmail.com', subject='SYMMETROR — Request', source=location.origin+location.pathname;
+  const lang=(document.documentElement.lang||'en').slice(0,2);
+  const labels={ru:['Часть экосистемы','Связаться по почте'],de:['Teil des Ökosystems','Per E-Mail kontaktieren'],fr:['Une partie de l’écosystème','Contacter par e-mail'],es:['Parte del ecosistema','Contactar por correo'],it:['Parte dell’ecosistema','Contatto via e-mail'],pt:['Parte do ecossistema','Contactar por e-mail'],tr:['Ekosistemin bir parçası','E-posta ile iletişim'],ar:['جزء من منظومة','التواصل بالبريد الإلكتروني'],zh:['生态系统的一部分','电子邮件联系'],ja:['エコシステムの一部','メールで連絡'],ko:['생태계의 일부','이메일 문의']};
+  const t=labels[lang]||['Part of the ecosystem of','Contact by email'];
+  document.querySelectorAll('a[href*="wa.me/996998066098"]').forEach(a=>{let msg='';try{msg=new URL(a.href).searchParams.get('text')||''}catch(e){}a.href='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent((msg?msg+'\n\n':'')+'Source: '+source);a.removeAttribute('target');if(/whatsapp|واتساب|998[\\s-]*066/i.test(a.textContent)){a.textContent=t[1];}a.setAttribute('aria-label',t[1]);});
+  const footer=document.querySelector('footer');if(footer&&!footer.querySelector('[data-rfs-corporate]')){const p=document.createElement('p');p.dataset.rfsCorporate='';p.style.cssText='text-align:center;padding:12px 16px;margin:0;font-size:.85rem;overflow-wrap:anywhere';p.append(t[0]+' ');const a=document.createElement('a');a.href='https://rootfrontier.systems';a.textContent='ROOT FRONTIER SYSTEMS';a.style.color='inherit';p.append(a,' · ');const m=document.createElement('a');m.href='mailto:'+email+'?subject='+encodeURIComponent(subject);m.textContent=email;m.style.color='inherit';p.append(m);footer.append(p);}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initRFS,{once:true});else initRFS();
+})();
